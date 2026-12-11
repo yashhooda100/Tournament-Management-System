@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sports Tournament Manager</title>
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/bracket.css">
+    <link rel="stylesheet" href="css/knockout.css">
+    <link rel="stylesheet" href="css/group-knockout.css">
+    <link rel="stylesheet" href="css/league.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🏆 Sports Tournament Manager</h1>
+        <p>Create, manage and organize your tournaments.</p>
+    </header>
+
+    <main>
+
+        <section class="sport-selection">
+
+            <h2>Choose Your Sport</h2>
+
+            <div class="sports-container">
+
+                <button class="sport-card" onclick="selectSport('badminton')">
+                    <span class="sport-icon">🏸</span>
+                    <span>Badminton</span>
+                </button>
+
+                <button class="sport-card" onclick="selectSport('cricket')">
+                    <span class="sport-icon">🏏</span>
+                    <span>Cricket</span>
+                </button>
+                <button class="sport-card" onclick="selectSport('football')">
+                    <span class="sport-icon">⚽</span>
+                    <span>Football</span>
+                </button>
+            </div>
+        </section>
+        <section id="format-section" class="hidden">
+
+    <h2 id="selected-sport"></h2>
+
+    <p>Choose your match format:</p>
+
+    <div id="format-options"></div>
+
+</section>
+
+
+<section id="tournament-section" class="hidden">
+
+    <h2>🏆 Tournament Information</h2>
+
+    <form id="tournament-form">
+
+        <div class="form-group">
+            <label for="tournament-name">Tournament Name</label>
+            <input
+                type="text"
+                id="tournament-name"
+                placeholder="e.g. College Sports Fest 2026"
+                required
+            >
+        </div>
+
+
+        <div class="form-group">
+            <label for="tournament-level">Competition Level</label>
+
+            <select id="tournament-level" required>
+                <option value="">Select level</option>
+                <option value="school">School</option>
+                <option value="college">College</option>
+                <option value="university">University</option>
+                <option value="district">District</option>
+                <option value="state">State</option>
+                <option value="national">National</option>
+                <option value="professional">Professional</option>
+                <option value="other">Other</option>
+            </select>
+        </div>
+
+
+        <div class="form-group">
+            <label for="venue">Venue</label>
+
+            <input
+                type="text"
+                id="venue"
+                placeholder="e.g. University Sports Complex"
+                required
+            >
+        </div>
+
+
+        <div class="form-group">
+            <label for="tournament-date">Date</label>
+
+            <input
+                type="date"
+                id="tournament-date"
+                required
+            >
+        </div>
+
+
+        <div class="form-group">
+            <label for="start-time">Start Time</label>
+
+            <input
+                type="time"
+                id="start-time"
+                required
+            >
+        </div>
+
+        <button type="submit" class="continue-button">
+            Continue →
+        </button>
+
+    </form>
+
+</section>
+<section id="participant-section" class="hidden">
+
+    <h2 id="participant-title">👥 Participants</h2>
+
+    <div class="form-group">
+        <label id="participant-count-label" for="participant-count">
+            Number of participants
+        </label>
+
+        <input
+            type="number"
+            id="participant-count"
+            min="2"
+            max="128"
+            placeholder="Enter number"
+        >
+    </div>
+
+    <button
+        type="button"
+        class="continue-button"
+        onclick="generateParticipantInputs()"
+    >
+        Generate Participants
+    </button>
+
+    <div id="participant-inputs"></div>
+
+    <button
+        id="participant-continue"
+        type="button"
+        class="continue-button hidden"
+        onclick="continueToTournamentFormat()"
+    >
+        Continue →
+    </button>
+
+</section>
+<section id="tournament-format-section" class="hidden">
+
+    <h2>🏆 Tournament Format</h2>
+
+    <p>How should this tournament be played?</p>
+
+    <div class="tournament-format-options">
+
+        <button
+            class="tournament-format-card"
+            onclick="selectTournamentFormat('knockout')">
+
+            <span class="format-icon">🥊</span>
+
+            <strong>Straight Knockout</strong>
+
+            <small>Lose once → Eliminated</small>
+
+        </button>
+
+        <button
+            class="tournament-format-card"
+            onclick="selectTournamentFormat('league')">
+
+            <span class="format-icon">🔄</span>
+
+            <strong>League / Round Robin</strong>
+
+            <small>Everyone plays everyone</small>
+
+        </button>
+
+        <button
+            class="tournament-format-card"
+            onclick="selectTournamentFormat('group-knockout')">
+
+            <span class="format-icon">🏆</span>
+
+            <strong>Group Stage → Knockout</strong>
+
+            <small>Groups → Qualifiers → Knockout</small>
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     KNOCKOUT CONFIGURATION
+========================================== -->
+
+<section id="knockout-section" class="hidden">
+
+    <h2>🥊 Straight Knockout</h2>
+
+    <p>
+        Configure how participants will be seeded.
+    </p>
+
+    <div class="seeding-options">
+
+        <h3>How should seeding be handled?</h3>
+
+        <label class="seeding-card">
+
+            <input
+                type="radio"
+                name="seeding-method"
+                value="none"
+                onchange="selectSeedingMethod('none')">
+
+            <div>
+                <strong>🎲 No Seeding</strong>
+
+                <small>
+                    Participants are placed randomly.
+                </small>
+            </div>
+
+        </label>
+
+        <label class="seeding-card">
+
+            <input
+                type="radio"
+                name="seeding-method"
+                value="manual"
+                onchange="selectSeedingMethod('manual')">
+
+            <div>
+                <strong>📋 Manual Seeding</strong>
+
+                <small>
+                    You decide the seed of each participant.
+                </small>
+            </div>
+
+        </label>
+
+        <label class="seeding-card">
+
+            <input
+                type="radio"
+                name="seeding-method"
+                value="automatic"
+                onchange="selectSeedingMethod('automatic')">
+
+            <div>
+                <strong>🤖 Automatic Seeding</strong>
+
+                <small>
+                    Rate participants from 1–5 and generate seeds automatically.
+                </small>
+            </div>
+
+        </label>
+
+    </div>
+
+
+    <!-- AUTOMATIC SEEDING -->
+
+    <div id="automatic-seeding-section" class="hidden">
+
+        <h3>⭐ Rate Participant Strength</h3>
+
+        <p>
+            1 = Weakest &nbsp;&nbsp; 5 = Strongest
+        </p>
+
+        <div id="strength-rating-list"></div>
+
+        <button
+            type="button"
+            class="continue-button"
+            onclick="generateAutomaticSeeds()">
+
+            Generate Seeds →
+
+        </button>
+
+    </div>
+
+
+    <!-- MANUAL SEEDING -->
+
+    <div id="manual-seeding-section" class="hidden">
+
+        <h3>📋 Manual Seeding</h3>
+
+        <div id="manual-seeding-list"></div>
+
+        <button
+            type="button"
+            class="continue-button"
+            onclick="generateManualSeeds()">
+
+            Generate Seeds →
+
+        </button>
+
+    </div>
+
+
+    <!-- NO SEEDING -->
+
+    <div id="no-seeding-section" class="hidden">
+
+        <h3>🎲 No Seeding</h3>
+
+        <p>
+            Participants will be randomly placed into the bracket.
+        </p>
+
+        <button
+            type="button"
+            class="continue-button"
+            onclick="generateRandomBracket()">
+
+            Generate Bracket →
+
+        </button>
+
+    </div>
+    <div class="tournament-actions">
+
+        <button
+            type="button"
+            class="continue-button"
+            onclick="printTournamentFixtures()">
+
+            🖨️ Print Bracket / Save as PDF
+
+        </button>
+
+    </div>
+</section>
+<!-- ==========================================
+     GROUP STAGE → KNOCKOUT CONFIGURATION
+========================================== -->
+
+<section id="group-knockout-section" class="hidden">
+
+    <h2>🏆 Group Stage → Knockout</h2>
+
+    <p>
+        Configure how your participants should be divided into groups.
+    </p>
+
+
+    <!-- RECOMMENDED SETUP -->
+
+    <div id="group-recommendation">
+
+        <h3>⭐ Recommended Setup</h3>
+
+        <div id="recommended-group-content"></div>
+
+        <button
+            type="button"
+            class="continue-button"
+            onclick="useRecommendedGroupSetup()">
+
+            Use Recommended Setup →
+
+        </button>
+
+    </div>
+
+
+    <!-- CUSTOM SETUP -->
+
+    <div id="custom-group-setup">
+
+        <h3>⚙️ Customize Your Groups</h3>
+
+        <div class="form-group">
+
+            <label for="number-of-groups">
+                Number of Groups
+            </label>
+
+            <select id="number-of-groups">
+            </select>
+
+        </div>
+
+
+        <div id="group-distribution-preview"></div>
+
+
+        <div class="form-group">
+
+            <label for="qualifiers-per-group">
+                Teams qualifying from each group
+            </label>
+
+            <select id="qualifiers-per-group">
+
+                <option value="">
+                    Select qualification
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div id="qualification-preview"></div>
+
+
+        <button
+            type="button"
+            class="continue-button"
+            onclick="generateGroupConfiguration()">
+
+            Continue →
+
+        </button>
+        <div class="tournament-actions">
+
+    <button
+        type="button"
+        class="continue-button"
+        onclick="printTournamentFixtures()">
+
+        🖨️ Print Tournament / Save as PDF
+
+    </button>
+
+</div>
+    </div>
+
+</section>
+
+<!-- ==========================================
+     LEAGUE / ROUND ROBIN
+========================================== -->
+
+<section id="league-section" class="hidden">
+
+    <h2>🔄 League / Round Robin</h2>
+
+    <p>
+        Configure how the participants will compete against each other.
+    </p>
+
+
+    <!-- LEAGUE CONFIGURATION -->
+
+    <div class="league-config">
+
+        <h3>⚙️ League Settings</h3>
+
+        <div class="form-group">
+
+            <label for="league-matches">
+                How many times should participants play each other?
+            </label>
+
+            <select id="league-matches">
+
+                <option value="1">
+                    Once — Single Round Robin
+                </option>
+
+                <option value="2">
+                    Twice — Double Round Robin
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="league-info">
+
+            <p>
+                <strong>Single Round Robin:</strong>
+                Every participant plays every other participant once.
+            </p>
+
+            <p>
+                <strong>Double Round Robin:</strong>
+                Every participant plays every other participant twice.
+            </p>
+
+        </div>
+
+
+        <button
+            type="button"
+            class="continue-button"
+            onclick="generateLeague()">
+
+            Generate Fixtures →
+
+        </button>
+
+    </div>
+
+
+    <!-- ======================================
+         GENERATED LEAGUE
+    ====================================== -->
+
+    <div id="league-results" class="hidden">
+        <div class="league-actions">
+
+    <button
+        type="button"
+        class="continue-button"
+        onclick="printTournamentFixtures()">
+
+        🖨️ Print Fixtures / Save as PDF
+
+    </button>
+
+</div>
+
+        <!-- FIXTURES -->
+
+        <div class="league-fixtures-section">
+
+            <h2>📅 Fixtures</h2>
+
+            <div id="league-fixtures"></div>
+
+        </div>
+
+
+        <!-- STANDINGS -->
+
+        <div class="league-standings-section">
+
+            <h2>📊 Standings</h2>
+
+            <div id="league-standings"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+    </main>
+
+    <!-- main.js first: declares shared state (participants, etc.)
+         and the format router that the other files depend on -->
+    <script src="js/main.js"></script>
+
+    <!-- shared bracket-drawing engine, used by both
+         knockout.js and group-knockout.js below -->
+    <script src="js/bracket-shared.js"></script>
+
+    <!-- one file per tournament format -->
+    <script src="js/knockout.js"></script>
+    <script src="js/group-knockout.js"></script>
+    <script src="js/league.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,613 @@
+/* ==========================================
+   GLOBAL
+========================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    color: #1f2937;
+    min-height: 100vh;
+}
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+header {
+    background: linear-gradient(135deg, #111827, #1e3a5f);
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+header h1 {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+header p {
+    font-size: 18px;
+    color: #d1d5db;
+}
+
+
+/* ==========================================
+   MAIN
+========================================== */
+
+main {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+
+/* ==========================================
+   GENERAL
+========================================== */
+
+.hidden {
+    display: none !important;
+}
+
+
+/* ==========================================
+   SPORT SELECTION
+========================================== */
+
+.sport-selection {
+    text-align: center;
+}
+
+.sport-selection h2,
+#format-section h2 {
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.sports-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.sport-card {
+    width: 220px;
+    height: 180px;
+
+    border: none;
+    border-radius: 18px;
+
+    background: white;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+
+    font-size: 20px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+
+    transition: all 0.25s ease;
+}
+
+.sport-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.13);
+}
+
+.sport-icon {
+    font-size: 55px;
+}
+
+
+/* ==========================================
+   FORMAT SECTION (match format: singles/doubles etc.)
+========================================== */
+
+#format-section {
+    margin-top: 60px;
+    text-align: center;
+}
+
+#format-options {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+#format-options button {
+    border: none;
+    padding: 15px 25px;
+    border-radius: 10px;
+
+    background: white;
+    color: #1f2937;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+
+    transition: 0.2s;
+}
+
+#format-options button:hover {
+    background: #2563eb;
+    color: white;
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================
+   FORM SECTIONS (shared white-card layout)
+========================================== */
+
+#tournament-section,
+#participant-section,
+#tournament-format-section {
+    max-width: 800px;
+    margin: 60px auto;
+
+    padding: 35px;
+
+    background: white;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.07);
+}
+
+#tournament-section h2,
+#participant-section h2,
+#tournament-format-section h2 {
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+#tournament-section > p,
+#tournament-format-section > p {
+    text-align: center;
+    color: #6b7280;
+}
+
+
+/* ==========================================
+   FORM INPUTS
+========================================== */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+    padding: 13px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 9px;
+
+    font-size: 16px;
+
+    transition: 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+
+    border-color: #2563eb;
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+
+/* ==========================================
+   BUTTON (generic continue/submit button)
+========================================== */
+
+.continue-button {
+    width: 100%;
+
+    padding: 14px;
+
+    margin-top: 10px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #111827;
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.continue-button:hover {
+    background: #2563eb;
+    transform: translateY(-1px);
+}
+
+
+/* ==========================================
+   PARTICIPANTS
+========================================== */
+
+#participant-inputs {
+    margin-top: 30px;
+}
+
+.participant-row {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 12px;
+}
+
+.participant-number {
+    width: 35px;
+    font-weight: bold;
+}
+
+.participant-row input {
+    flex: 1;
+
+    padding: 11px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+
+    font-size: 15px;
+}
+
+.team-container {
+    margin-bottom: 25px;
+
+    padding: 20px;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+
+    background: #fafafa;
+}
+
+.team-container h3 {
+    margin-bottom: 15px;
+}
+
+.team-player {
+    display: flex;
+    flex-direction: column;
+
+    margin-bottom: 12px;
+}
+
+.team-player label {
+    margin-bottom: 5px;
+
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.team-player input {
+    padding: 11px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+}
+
+
+/* ==========================================
+   TOURNAMENT FORMAT PICKER
+   (the 3 cards: Knockout / League / Group->Knockout)
+========================================== */
+
+.tournament-format-options {
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+
+    margin-top: 30px;
+}
+
+.tournament-format-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 25px;
+
+    border: 2px solid #e5e7eb;
+    border-radius: 14px;
+
+    background: white;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.tournament-format-card:hover {
+    transform: translateY(-3px);
+
+    border-color: #2563eb;
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.format-icon {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.tournament-format-card strong {
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+.tournament-format-card small {
+    color: #6b7280;
+}
+
+
+/* ==========================================
+   MOBILE / TABLET (base/shared elements)
+========================================== */
+
+@media (max-width: 700px) {
+
+    header h1 {
+        font-size: 32px;
+    }
+
+    header p {
+        font-size: 16px;
+    }
+
+    main {
+        padding: 0 12px;
+    }
+
+    #tournament-section,
+    #participant-section,
+    #tournament-format-section {
+        padding: 25px 18px;
+    }
+
+}
+/* ==========================================
+   PRINT / SAVE AS PDF
+========================================== */
+
+@media print {
+
+    /* Hide normal website elements */
+    header,
+    .sport-selection,
+    #format-section,
+    #tournament-section,
+    #participant-section,
+    #tournament-format-section,
+    #knockout-section,
+    #group-knockout-section,
+    .league-config,
+    .league-actions,
+    button {
+
+        display: none !important;
+
+    }
+
+
+    /* Remove normal page spacing */
+    body {
+
+        margin: 0;
+
+        padding: 0;
+
+        background: white;
+
+        color: black;
+
+    }
+
+
+    main {
+
+        width: 100%;
+
+        margin: 0;
+
+        padding: 0;
+
+    }
+
+
+    /* Make League results visible */
+    #league-results {
+
+        display: block !important;
+
+        margin: 0;
+
+        padding: 0;
+
+    }
+
+
+    /* Print-friendly headings */
+
+    .league-fixtures-section h2,
+    .league-standings-section h2 {
+
+        color: black;
+
+        text-align: center;
+
+    }
+
+
+    /* Round cards */
+
+    .league-round {
+
+        max-width: none;
+
+        margin: 15px 0;
+
+        background: white;
+
+        border: 1px solid #ccc;
+
+        box-shadow: none;
+
+        break-inside: avoid;
+
+    }
+
+
+    .league-round-header {
+
+        background: #eee;
+
+        color: black;
+
+    }
+
+
+    .league-round-matches {
+
+        background: white;
+
+    }
+
+
+    .league-match {
+
+        background: white;
+
+        color: black;
+
+        border-bottom: 1px solid #ddd;
+
+    }
+
+
+    .league-teams span {
+
+        color: black;
+
+    }
+
+
+    .league-teams strong {
+
+        color: black;
+
+    }
+
+
+    /* Standings */
+
+    .standings-table {
+
+        color: black;
+
+        background: white;
+
+    }
+
+
+    .standings-table th {
+
+        background: #eee;
+
+        color: black;
+
+    }
+
+
+    .standings-table td {
+
+        color: black;
+
+        border-color: #ccc;
+
+    }
+
+
+    /* Avoid cutting a round in half */
+
+    .league-round {
+
+        break-inside: avoid;
+
+        page-break-inside: avoid;
+
+    }
+
+
+    /* Avoid cutting the standings table rows */
+
+    .standings-table tr {
+
+        break-inside: avoid;
+
+        page-break-inside: avoid;
+
+    }
+
+}
+/* ==========================================
+   TOURNAMENT ACTIONS
+========================================== */
+
+.tournament-actions {
+
+    display: flex;
+
+    justify-content: center;
+
+    margin: 25px 0;
+
+}

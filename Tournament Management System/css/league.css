@@ -1,0 +1,280 @@
+/* ==========================================
+   LEAGUE / ROUND ROBIN
+========================================== */
+
+
+/* ==========================================
+   LEAGUE CONFIGURATION
+========================================== */
+
+.league-config {
+
+    max-width: 700px;
+
+    margin: 30px auto;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    background: rgba(255, 255, 255, 0.05);
+
+}
+
+
+.league-config h3 {
+
+    margin-top: 0;
+
+}
+
+
+/* ==========================================
+   LEAGUE INFORMATION
+========================================== */
+
+.league-info {
+
+    margin: 20px 0;
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.04);
+
+}
+
+
+.league-info p {
+
+    margin: 8px 0;
+
+}
+
+
+/* ==========================================
+   RESULTS
+========================================== */
+
+#league-results {
+
+    margin-top: 40px;
+
+}
+
+
+/* ==========================================
+   FIXTURES
+========================================== */
+
+.league-fixtures-section {
+
+    margin-bottom: 50px;
+
+}
+
+
+.league-round {
+
+    margin: 25px auto;
+
+    max-width: 800px;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    background: rgba(255, 255, 255, 0.05);
+
+}
+
+
+.league-round-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 15px 20px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+}
+
+
+.league-round-header h3 {
+
+    margin: 0;
+
+}
+
+
+.league-round-header span {
+
+    opacity: 0.7;
+
+}
+
+
+/* ==========================================
+   MATCH
+========================================== */
+
+.league-round-matches {
+
+    padding: 10px;
+
+}
+
+
+.league-match {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 15px;
+
+    margin: 8px 0;
+
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.04);
+
+}
+
+
+.match-number {
+
+    font-size: 0.8rem;
+
+    opacity: 0.6;
+
+    min-width: 70px;
+
+}
+
+
+.league-teams {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 25px;
+
+    flex: 1;
+
+}
+
+
+.league-teams span {
+
+    min-width: 120px;
+
+    text-align: center;
+
+    font-weight: 600;
+
+}
+
+
+.league-teams strong {
+
+    opacity: 0.7;
+
+}
+
+
+/* ==========================================
+   STANDINGS
+========================================== */
+
+.league-standings-section {
+
+    max-width: 900px;
+
+    margin: 0 auto 50px;
+
+}
+
+
+.standings-table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    margin-top: 20px;
+
+}
+
+
+.standings-table th,
+.standings-table td {
+
+    padding: 12px;
+
+    text-align: center;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+}
+
+
+.standings-table th {
+
+    background: rgba(255, 255, 255, 0.08);
+
+}
+
+
+.standings-table .standing-name {
+
+    text-align: left;
+
+    font-weight: 600;
+
+}
+
+
+.standings-table tbody tr:hover {
+
+    background: rgba(255, 255, 255, 0.04);
+
+}
+
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.league-empty {
+
+    text-align: center;
+
+    padding: 30px;
+
+    opacity: 0.7;
+
+}
+/* ==========================================
+   LEAGUE ACTIONS
+========================================== */
+
+.league-actions {
+
+    display: flex;
+
+    justify-content: center;
+
+    margin: 25px 0;
+
+}

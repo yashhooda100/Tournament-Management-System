@@ -1,0 +1,210 @@
+/* ==========================================
+   KNOCKOUT CONFIGURATION SECTION
+========================================== */
+
+#knockout-section {
+    max-width: none;
+
+    margin-top: 35px;
+
+    padding-top: 30px;
+
+    border-top: 1px solid #e5e7eb;
+
+    text-align: center;
+}
+
+#knockout-section > h2 {
+    margin-bottom: 8px;
+}
+
+#knockout-section > p {
+    color: #6b7280;
+}
+
+
+/* ==========================================
+   SEEDING METHOD CHOICE
+========================================== */
+
+.seeding-options {
+    margin-top: 30px;
+}
+
+.seeding-options h3 {
+    margin-bottom: 20px;
+}
+
+.seeding-card {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 20px;
+
+    margin: 15px 0;
+
+    border: 2px solid #e5e7eb;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    text-align: left;
+
+    transition: 0.2s;
+}
+
+.seeding-card:hover {
+    border-color: #2563eb;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.07);
+}
+
+.seeding-card input {
+    width: 18px;
+    height: 18px;
+}
+
+.seeding-card strong {
+    display: block;
+
+    font-size: 18px;
+
+    margin-bottom: 5px;
+}
+
+.seeding-card small {
+    color: #6b7280;
+}
+
+
+/* ==========================================
+   AUTOMATIC / MANUAL / NO SEEDING PANELS
+========================================== */
+
+#automatic-seeding-section,
+#manual-seeding-section,
+#no-seeding-section {
+    margin-top: 30px;
+
+    padding: 25px;
+
+    border-top: 1px solid #e5e7eb;
+}
+
+.rating-row {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 18px;
+
+    margin: 12px 0;
+
+    background: #f8fafc;
+
+    border: 1px solid #dbe2ea;
+
+    border-radius: 12px;
+}
+
+.rating-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.rating-buttons button {
+    width: 48px;
+    height: 48px;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 9px;
+
+    background: white;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.15s;
+}
+
+.rating-buttons button:hover {
+    transform: scale(1.05);
+
+    border-color: #2563eb;
+}
+
+.rating-buttons button.selected {
+    background: #2563eb;
+
+    color: white;
+
+    border-color: #2563eb;
+}
+
+
+/* ==========================================
+   SEEDING RESULTS (automatic + manual)
+========================================== */
+
+#seeding-results,
+#manual-seeding-results {
+    margin-top: 30px;
+}
+
+.seed-result-row {
+    display: grid;
+
+    grid-template-columns:
+        120px
+        1fr
+        150px;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 16px;
+
+    margin: 10px 0;
+
+    background: #f8fafc;
+
+    border: 1px solid #dbe2ea;
+
+    border-radius: 10px;
+}
+
+
+/* ==========================================
+   MOBILE / TABLET
+========================================== */
+
+@media (max-width: 700px) {
+
+    .rating-row {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .seed-result-row {
+        grid-template-columns: 1fr;
+
+        text-align: center;
+    }
+
+}

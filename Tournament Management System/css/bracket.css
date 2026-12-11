@@ -1,0 +1,311 @@
+/* ==========================================================
+   KNOCKOUT BRACKET  (Champions-League style tree)
+
+   SHARED FILE — used for BOTH the straight knockout bracket
+   (#knockout-bracket, built in js/knockout.js) AND the group
+   stage knockout preview (#group-knockout-bracket, built in
+   js/group-knockout.js). Both are built by the same drawing
+   engine (js/bracket-shared.js), so they share every class
+   below and stay visually identical.
+
+   If you only want to restyle the straight-knockout bracket
+   or only the group-stage one, you'll need to scope a new
+   selector under #knockout-bracket or #group-knockout-bracket
+   specifically — editing here changes both.
+
+   #knockout-bracket / #group-knockout-bracket
+     .bracket-header
+     .bracket-scroll
+       .bracket-board                 (grid: left | center | right)
+         svg.bracket-connectors       (connector lines, absolute)
+         .bracket-side.bracket-left
+           .bracket-rounds
+             .bracket-round  (one per round, oldest -> semifinal)
+               h3
+               .round-matches
+                 .visual-match
+                   .visual-match-number
+                   .visual-player x2
+         .bracket-center
+           .final-title
+           .final-match
+             .final-player x2
+             .final-vs
+         .bracket-side.bracket-right  (mirrored)
+========================================================== */
+
+#knockout-bracket,
+#group-knockout-bracket {
+    margin-top: 50px;
+    padding: 40px 10px 60px;
+
+    background: #f8fafc;
+
+    border-radius: 20px;
+
+    border: 1px solid #e2e8f0;
+}
+
+.bracket-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.bracket-trophy {
+    font-size: 40px;
+    margin-bottom: 6px;
+}
+
+.bracket-header h2 {
+    font-size: 30px;
+    color: #111827;
+    margin-bottom: 6px;
+}
+
+.bracket-header p {
+    color: #64748b;
+    font-size: 15px;
+}
+
+.bracket-scroll {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 10px 10px 30px;
+}
+
+.bracket-board {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: max-content 200px max-content;
+    align-items: stretch;
+
+    margin: 0 auto;
+    gap: 20px;
+
+    min-width: 100%;
+}
+
+.bracket-board.bracket-board-final-only {
+    grid-template-columns: 1fr;
+    min-width: 260px;
+    justify-items: center;
+}
+
+.bracket-connectors {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: visible;
+}
+
+.bracket-connector {
+    fill: none;
+    stroke: #cbd5e1;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bracket-side {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+}
+
+.bracket-rounds {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 20px;
+    height: 100%;
+}
+
+.bracket-right .bracket-rounds {
+    flex-direction: row-reverse;
+}
+
+.bracket-round {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    flex: 0 0 190px;
+    width: 190px;
+}
+
+.bracket-round h3 {
+    text-align: center;
+
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.8px;
+    color: #64748b;
+
+    margin-bottom: 4px;
+}
+
+.round-matches {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+
+    gap: 16px;
+}
+
+.visual-match {
+    background: white;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+
+.visual-match:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+    border-color: #2563eb;
+}
+
+.visual-match-number {
+    padding: 5px 10px;
+
+    background: #111827;
+    color: #cbd5e1;
+
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.4px;
+}
+
+.visual-player {
+    padding: 9px 10px;
+
+    min-height: 20px;
+
+    border-bottom: 1px solid #eef2f7;
+
+    font-size: 12.5px;
+    color: #1f2937;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.visual-player:last-child {
+    border-bottom: none;
+}
+
+.visual-player.bye {
+    color: #94a3b8;
+    font-style: italic;
+    background: #f8fafc;
+}
+
+.visual-player.tbd {
+    color: #94a3b8;
+}
+
+.visual-player.qualifier-slot {
+    color: #1e3a5f;
+    font-weight: 600;
+    background: #eff6ff;
+
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+
+    line-height: 1.35;
+    font-size: 11.5px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.bracket-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 180px;
+}
+
+.final-title {
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    color: #92400e;
+
+    margin-bottom: 14px;
+}
+
+.final-match {
+    width: 190px;
+
+    background: white;
+
+    border: 2px solid #f59e0b;
+    border-radius: 13px;
+
+    overflow: hidden;
+
+    box-shadow: 0 10px 28px rgba(245, 158, 11, 0.22);
+}
+
+.final-player {
+    padding: 16px 10px;
+
+    text-align: center;
+
+    font-weight: bold;
+    font-size: 13px;
+    color: #1f2937;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.final-player.tbd {
+    color: #94a3b8;
+    font-weight: normal;
+}
+
+.final-vs {
+    padding: 6px;
+
+    text-align: center;
+
+    background: #fffbeb;
+    color: #92400e;
+
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+
+    border-top: 1px solid #fde68a;
+    border-bottom: 1px solid #fde68a;
+}
+
+
+/* ==========================================
+   MOBILE / TABLET
+========================================== */
+
+@media (max-width: 700px) {
+
+    .bracket-header h2 {
+        font-size: 25px;
+    }
+
+}
